@@ -778,9 +778,11 @@ Future<String> askGemini(String key, String system, List<ChatMsg> history) async
       if (j is Map && j['error'] is Map) msg = '${j['error']['message']}';
       throw GeminiError(res.statusCode, msg);
     }
-    final parts = (j is Map && j['candidates'] is List && (j['candidates'] as List).isNotEmpty)
-        ? j['candidates'][0]['content']?['parts']
-        : null;
+    dynamic parts;
+    if (j is Map && j['candidates'] is List && (j['candidates'] as List).isNotEmpty) {
+      final content = j['candidates'][0]['content'];
+      if (content is Map) parts = content['parts'];
+    }
     if (parts is! List) return '';
     return parts.map((p) => (p is Map ? p['text'] ?? '' : '').toString()).join().replaceAll(r'$', '');
   } finally {
