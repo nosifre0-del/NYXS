@@ -965,4 +965,3 @@ PlotData plotComplex(double nd) {
     ],
   );
 }
-
