@@ -627,4 +627,3 @@ final List<Lesson> mathLessons = [
     ],
   ),
 ];
-
